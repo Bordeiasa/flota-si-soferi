@@ -1,0 +1,180 @@
+﻿<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flota si Soferi - Ghid de Navigare Pas cu Pas</title>
+  <style>
+    :root { --navy-950:#020617; --navy-900:#0f172a; --navy-850:#131e33; --navy-800:#1e293b; --slate-300:#cbd5e1; --slate-400:#94a3b8; --slate-500:#64748b; --brand:#f97316; --emerald:#34d399; --amber:#fbbf24; --red:#f87171; }
+    *{box-sizing:border-box} body{margin:0;background:var(--navy-950);color:var(--slate-300);font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.65}
+    .wrap{max-width:960px;margin:0 auto;padding:32px 24px 72px} header{border-bottom:1px solid var(--navy-800);padding-bottom:24px;margin-bottom:28px}
+    .brand{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brand)}
+    h1{margin:8px 0 6px;font-size:28px;color:#fff} h2{margin:34px 0 12px;font-size:18px;color:#fff;border-left:3px solid var(--brand);padding-left:12px}
+    h3{margin:20px 0 6px;font-size:15px;color:#fff} p{margin:8px 0} .lead{color:var(--slate-400);font-size:15px}
+    .card{background:var(--navy-850);border:1px solid var(--navy-800);border-radius:12px;padding:18px 20px;margin:14px 0}
+    .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:0;list-style:none}
+    .toc a{display:block;color:var(--slate-300);text-decoration:none;background:var(--navy-900);border:1px solid var(--navy-800);border-radius:8px;padding:9px 12px;font-size:13px}
+    .toc a:hover{border-color:var(--brand);color:var(--brand)} .step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--navy-800)} .step:last-child{border-bottom:0}
+    .num{flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);color:var(--brand);font-weight:800;font-size:12px}
+    .step-body{min-width:0}.step-title{font-weight:700;color:#fff}.muted{color:var(--slate-400);font-size:13px}
+    code,.mono{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--navy-950);border:1px solid var(--navy-800);border-radius:5px;padding:1px 6px;color:#e2e8f0}
+    .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-right:6px}.tag.brand{background:rgba(249,115,22,.15);color:var(--brand)}
+    .tag.green{background:rgba(52,211,153,.12);color:var(--emerald)}.tag.amber{background:rgba(251,191,36,.12);color:var(--amber)}.tag.red{background:rgba(248,113,113,.12);color:var(--red)}
+    ul,ol{padding-left:22px} li{margin:5px 0} table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px} th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--navy-800)}
+    th{color:var(--brand);font-size:11px;text-transform:uppercase;letter-spacing:.1em} .note{border-left:3px solid var(--emerald);background:rgba(52,211,153,.05);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+    .warn{border-left:3px solid var(--amber);background:rgba(251,191,36,.05);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+    footer{margin-top:44px;border-top:1px solid var(--navy-800);padding-top:18px;color:var(--slate-500);font-size:12px}
+    @media print{body{background:#fff;color:#1e293b}h1,h2,h3,.step-title{color:#0f172a}.card,.toc a,code{background:#f8fafc;border-color:#e2e8f0}.muted,.lead{color:#475569}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="brand">Flota si Soferi</span>
+      <h1>Ghid de Navigare Pas cu Pas</h1>
+      <p class="lead">Instructiuni complete pentru utilizarea aplicatiei desktop, 100% offline. Aplicatia se deschide direct, fara parola de pornire.</p>
+    </header>
+
+    <div class="card">
+      <strong>Cuprins</strong>
+      <ul class="toc">
+        <li><a href="#pornire">1. Pornirea aplicatiei</a></li>
+        <li><a href="#dashboard">2. Panoul de Control</a></li>
+        <li><a href="#vehicule">3. Vehicule</a></li>
+        <li><a href="#soferi">4. Soferi</a></li>
+        <li><a href="#reinnoire">5. Reinnoirea actelor</a></li>
+        <li><a href="#mentenanta">6. Jurnalul de mentenanta</a></li>
+        <li><a href="#excel">7. Export in Excel</a></li>
+        <li><a href="#pdf">8. Raport PDF alerte</a></li>
+        <li><a href="#backup">9. Backup si restaurare</a></li>
+        <li><a href="#demo">10. Date demonstrative si reset</a></li>
+        <li><a href="#cautare">11. Cautare rapida, comenzi si F1</a></li>
+        <li><a href="#sarcini">12. Sarcini de urmarire</a></li>
+        <li><a href="#audit-rapoarte">13. Jurnal activitate si raport lunar</a></li>
+        <li><a href="#auto-backup">14. Copie automata si verificarea bazei</a></li>
+        <li><a href="#bune-practici">15. Bune practici zilnice</a></li>
+      </ul>
+    </div>
+
+    <h2 id="pornire">1. Pornirea aplicatiei</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Lansati aplicatia</span><p class="muted">Faceti dublu-clic pe scurtatura „Flota si Soferi” de pe Desktop sau din meniul Start. Aplicatia nu necesita internet.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Se deschide direct Dashboard-ul</span><p class="muted">Nu exista parola de pornire. Datele sunt stocate local pe calculator, in fisierul <span class="mono">database.json</span>.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Optional: incarcati date demonstrative</span><p class="muted">Din <strong>Backup &amp; Date HDD -&gt; Date Demo &amp; Testare</strong> puteti incarca date de test pentru a verifica alertele, rapoartele si fluxurile.</p></div></div>
+    </div>
+
+    <h2 id="dashboard">2. Panoul de Control (Dashboard)</h2>
+    <div class="card">
+      <p>Dashboard-ul este centrul de comanda. Elementele importante:</p>
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Cardurile KPI</span><p class="muted">Total vehicule, total soferi, documente expirate si documente care expira in mai putin de 30 de zile.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Alerte Prioritare</span><p class="muted">Toate documentele expirate sau care expira in 30 de zile, pentru vehicule si soferi, ordonate dupa urgenta. Etichetele: <span class="tag red">expirat</span><span class="tag amber">expira azi</span><span class="tag brand">in curand</span>.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Recomandari pentru azi</span><p class="muted">Transforma alertele si sarcinile intarziate in actiuni: <strong>„Creeaza sarcina”</strong>, <strong>„Reinnoieste acum”</strong> sau activarea protectiilor locale. Cand totul este rezolvat, apare <strong>„Totul este la zi”</strong>.</p></div></div>
+      <div class="step"><span class="num">4</span><div class="step-body"><span class="step-title">Notificari Windows locale</span><p class="muted">Comutatorul „Activeaza / Dezactiveaza notificarile” programeaza un rezumat zilnic in Windows Task Scheduler. Notificarile functioneaza local, fara internet.</p></div></div>
+      <div class="step"><span class="num">5</span><div class="step-body"><span class="step-title">Rezumatul zilei si copia automata</span><p class="muted">Vedeti documentele expirate, sarcinile deschise/intarziate si starea copiei automate zilnice. Panourile se pot plia/extinde independent.</p></div></div>
+    </div>
+
+    <h2 id="vehicule">3. Vehicule</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Deschideti modulul</span><p class="muted">Meniul stang -&gt; <strong>Vehicule</strong>.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Adaugati un vehicul</span><p class="muted">Apasati <strong>„Adauga Vehicul”</strong>. Completati numarul, tipul, marca/modelul, kilometrajul, statusul si termenele documentelor. Lasati data goala daca documentul nu se aplica.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Cautati si filtrati</span><p class="muted">Folositi cautarea, filtrul pe tip, status, „Doar cu Alerte” sau „ADR Activ”.</p></div></div>
+      <div class="step"><span class="num">4</span><div class="step-body"><span class="step-title">Jurnal per vehicul</span><p class="muted">Deschideti detaliile vehiculului pentru a vedea mentenanta, costurile si istoricul interventiilor.</p></div></div>
+    </div>
+
+    <h2 id="soferi">4. Soferi</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Deschideti modulul</span><p class="muted">Meniul stang -&gt; <strong>Soferi</strong>.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Adaugati un sofer</span><p class="muted">Completati numele, telefonul, statusul, vehiculul alocat si termenele actelor. ADR gol inseamna <code>N/A</code>, fara alerta.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Verificati alertele</span><p class="muted">Actele expirate apar pe Dashboard si pot fi reinnoite rapid.</p></div></div>
+    </div>
+
+    <h2 id="reinnoire">5. Reinnoirea unui act</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Apasati „Reinnoieste”</span><p class="muted">Din Dashboard, Vehicule sau Soferi.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Alegeti documentul si noua data</span><p class="muted">Folositi scurtaturile +6 luni, +1 an, +5 ani daca va ajuta. Data se salveaza local imediat.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Verificati alerta</span><p class="muted">Daca termenul depaseste 30 de zile, alerta dispare din lista prioritara.</p></div></div>
+    </div>
+
+    <h2 id="mentenanta">6. Jurnalul de mentenanta</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Deschideti jurnalul</span><p class="muted">Meniul stang -&gt; <strong>Jurnal Mentenanta</strong>.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Adaugati o interventie</span><p class="muted">Selectati vehiculul, data, tipul, kilometrajul, service-ul, costul in RON si observatiile.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Filtrati si calculati</span><p class="muted">Cardurile arata costul total si totalul per vehicul; cautarea ajuta la gasirea rapida a interventiilor.</p></div></div>
+    </div>
+
+    <h2 id="excel">7. Exportul in Excel</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Apasati „Exporta in Excel (.xlsx)”</span><p class="muted">Butonul se afla in antetul aplicatiei.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Salvati fisierul local</span><p class="muted">Workbook-ul contine 4 foi: Flota &amp; Expirari, Soferi &amp; Acte, Jurnal Mentenanta si Alerte Active.</p></div></div>
+    </div>
+
+    <h2 id="pdf">8. Raport PDF cu alerte</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Din Dashboard</span><p class="muted">Apasati <strong>„Printeaza / Salveaza PDF Alerte”</strong>.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Alegeti destinatia</span><p class="muted">Se genereaza local un PDF A4 landscape cu alertele active.</p></div></div>
+    </div>
+
+    <h2 id="backup">9. Backup si restaurare pe HDD / USB</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Exporta Copie Siguranta (.json)</span><p class="muted">Alege un loc pe HDD sau stick USB. Fisierul contine vehicule, soferi, mentenanta, sarcini si datele aplicatiei exportabile.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Restaureaza din Fisier</span><p class="muted">Confirmati dialogul, alegeti fisierul JSON salvat si datele curente sunt inlocuite. Verificati inainte backup-ul.</p></div></div>
+      <div class="warn"><strong>Atentie:</strong> restaurarea inlocuieste complet datele existente. Exportati o copie inainte de a restaura un backup mai vechi.</div>
+    </div>
+
+    <h2 id="demo">10. Date demonstrative si reset</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Incarca Date Demonstrative</span><p class="muted">Incarca un set de test cu termene raportate la ziua curenta, pentru a verifica alertele.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Goleste Toate Datele (Reset)</span><p class="muted">Sterge vehiculele, soferii, interventiile si sarcinile. Jurnalul de activitate si setarile locale sunt pastrate.</p></div></div>
+    </div>
+
+    <h2 id="cautare">11. Cautare rapida, comenzi si ajutor contextual</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Ctrl+K</span><p class="muted">Deschide cautarea rapida in vehicule, soferi, sarcini si mentenanta. <code>Enter</code> deschide sectiunea cu termenul deja cautat.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Comenzi rapide</span><p class="muted">Cand nu scrieti intr-un camp: <code>D</code> Dashboard, <code>N</code> Vehicule, <code>S</code>/tasta Soferi, <code>M</code> Mentenanta, <code>T</code> Sarcini, <code>J</code> Jurnal, <code>R</code> Rapoarte, <code>A</code> Ajutor.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">F1 contextual</span><p class="muted">Apasati <code>F1</code> in orice sectiune: Ajutorul se deschide direct la sectiunea curenta. Meniul nativ <strong>Ajutor -&gt; Deschide sectiunea Ajutor (F1 contextual)</strong> face acelasi lucru.</p></div></div>
+    </div>
+
+    <h2 id="sarcini">12. Sarcini de urmarire</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Adaugati o sarcina</span><p class="muted">Completati titlul, detaliile, data limita si statusul: <strong>De facut</strong>, <strong>In lucru</strong> sau <strong>Finalizata</strong>.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Urmariti termenele</span><p class="muted">Sarcinile deschise si intarziate apar in Rezumatul zilei si in notificarea zilnica Windows.</p></div></div>
+    </div>
+
+    <h2 id="audit-rapoarte">13. Jurnal de activitate si raport lunar</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Jurnal de Activitate</span><p class="muted">Modificarile importante sunt inregistrate automat cu data si ora. Puteti filtra, cauta si exporta jurnalul in PDF.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Raport Lunar</span><p class="muted">Alegeti luna si generati un PDF cu vehiculele, soferii, expirarile in 30/60/90 de zile si costurile de mentenanta.</p></div></div>
+    </div>
+
+    <h2 id="auto-backup">14. Copie automata si verificarea bazei de date</h2>
+    <div class="card">
+      <div class="step"><span class="num">1</span><div class="step-body"><span class="step-title">Activati copia automata</span><p class="muted">Pe Dashboard, in caseta „Copie automata zilnica”, alegeti ora. Windows va rula zilnic procesul local <span class="mono">FlotaSiSoferi_AutoBackup</span>. Se pastreaza ultimele 7 fisiere in folderul <span class="mono">backups</span>.</p></div></div>
+      <div class="step"><span class="num">2</span><div class="step-body"><span class="step-title">Verificati ultima copie</span><p class="muted">Eticheta <strong>„Ultima copie: ...”</strong> arata data si ora ultimei executii. Butonul <strong>„Ruleaza acum”</strong> creeaza o copie imediat.</p></div></div>
+      <div class="step"><span class="num">3</span><div class="step-body"><span class="step-title">Verificarea integritatii</span><p class="muted">In stanga jos, indicatorul <strong>„Date verificate / Ultima verificare”</strong> ruleaza o verificare noua. <strong>„Deschide locatia”</strong> selecteaza <span class="mono">database.json</span> in Explorer.</p></div></div>
+    </div>
+
+    <h2 id="bune-practici">15. Bune practici zilnice</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Cand</th><th>Ce faceti</th><th>De ce</th></tr></thead>
+        <tbody>
+          <tr><td>La inceputul zilei</td><td>Deschideti Dashboard-ul si verificati alertele rosii.</td><td>Documentele expirate pot opri vehiculul in trafic.</td></tr>
+          <tr><td>Dupa reinnoire</td><td>Actualizati data prin „Reinnoieste”.</td><td>Alertele se recalculeaza automat.</td></tr>
+          <tr><td>Dupa service</td><td>Adaugati interventia in Jurnalul de Mentenanta.</td><td>Aveti istoric si costuri per vehicul.</td></tr>
+          <tr><td>Zilnic</td><td>Lasati activa Copia automata zilnica.</td><td>Pastra ultimele 7 versiuni locale fara interventie manuala.</td></tr>
+          <tr><td>Saptamanal</td><td>Exportati un backup .json pe HDD/USB.</td><td>Protejeaza datele in caz de defectare a calculatorului.</td></tr>
+          <tr><td>La final de test</td><td>Folositi „Goleste Toate Datele (Reset)”.</td><td>Incepeti cu o baza curata pentru datele reale.</td></tr>
+        </tbody>
+      </table>
+      <h3>Intrebari rapide</h3>
+      <p><strong>Unde sunt datele?</strong> In fisierul afisat in coltul din stanga jos al aplicatiei, sub „Baza de date locala”. Butonul „Deschide locatia” il selecteaza in Explorer; copiile automate sunt in folderul <span class="mono">backups</span>.</p>
+      <p><strong>Se foloseste internetul?</strong> Nu. Aplicatia functioneaza complet offline; exportul Excel si PDF-urile se genereaza local.</p>
+      <p><strong>Exista parola la pornire?</strong> Nu. Versiunea curenta se deschide direct. Protejati accesul la calculatorul Windows daca este nevoie.</p>
+    </div>
+
+    <footer>
+      Flota si Soferi · versiunea 1.0.0 · Ghid livrat in folderul <span class="mono">docs/</span> al aplicatiei · document creat pentru utilizare offline.
+    </footer>
+  </div>
+</body>
+</html>
